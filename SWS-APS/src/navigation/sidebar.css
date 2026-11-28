@@ -1,0 +1,212 @@
+/* Sidebar menu, same look and themes as CMMS-APS (navigation/sidebar.css). Colours are --sidebar-* variables. */
+
+.sidebar {
+  --sidebar-width: 256px;
+  --sidebar-narrow-width: 64px;
+  --sidebar-bg: #ffffff;
+  --sidebar-solid-bg: #ffffff; /* plain colour behind the counts of the narrow rail */
+  --sidebar-border: var(--ui-border);
+  --sidebar-text: #334155;
+  --sidebar-text-hover: #1d4ed8;
+  --sidebar-text-active: #1d4ed8;
+  --sidebar-text-strong: #1e3a8a;
+  --sidebar-title: #94a3b8;
+  --sidebar-muted: #64748b;
+  --sidebar-hover-bg: #f1f5ff;
+  --sidebar-active-bg: #e8f0fe;
+  --sidebar-accent: var(--ui-primary);
+  --sidebar-footer-bg: var(--ui-surface-muted);
+  --nav-inset: 8px;
+
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  color: var(--sidebar-text);
+  transition: width 0.15s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; border-radius: var(--ui-radius); cursor: pointer; }
+.sidebar-brand:hover .sidebar-logo { transform: scale(1.06); }
+.sidebar-brand:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 3px; }
+.sidebar-logo { transition: transform 120ms ease-out; }
+.sidebar-logo { width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--ui-radius); }
+.sidebar-brand-copy { display: flex; flex-direction: column; min-width: 0; white-space: nowrap; }
+.sidebar-brand-copy strong { color: var(--sidebar-text-strong); font-size: 17px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+.sidebar-brand-copy span { overflow: hidden; color: var(--sidebar-muted); font-size: 11px; text-overflow: ellipsis; }
+
+.sidebar-nav { flex: 1; min-height: 0; padding: 6px 0 10px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+.nav-section { margin: 0; padding: 0; list-style: none; }
+.nav-item { list-style: none; }
+
+/* Section titles fold like the accordion of frmMain; the chevron shows on hover and when folded. */
+.nav-title {
+  margin-top: 12px; overflow: hidden;
+  color: var(--sidebar-title); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+.nav-title button {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 6px 18px 4px; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
+}
+.nav-title button:hover { color: var(--sidebar-text-hover); }
+.nav-title button:focus-visible { outline: 2px solid var(--sidebar-accent); outline-offset: -2px; }
+.nav-title button svg { flex-shrink: 0; opacity: 0; transition: transform 0.15s ease, opacity 0.15s ease; }
+.nav-title button:hover svg,
+.nav-title button:focus-visible svg,
+.nav-section.folded .nav-title button svg { opacity: 0.7; }
+.nav-section.folded .nav-title button svg { transform: rotate(-90deg); }
+.nav-section.folded .nav-item { display: none; }
+.nav-title-rule { display: none; height: 1px; margin: 8px 14px; background: var(--sidebar-border); }
+
+/* Items: rounded rows inset from the edges; the icon column keeps the icons centred on the narrow rail. */
+.nav-link {
+  position: relative; display: flex; align-items: center; min-height: 38px; margin: 1px var(--nav-inset); padding: 0 10px 0 0;
+  border-radius: var(--ui-radius, 6px); background: transparent; color: var(--sidebar-text);
+  font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover { background: var(--sidebar-hover-bg); color: var(--sidebar-text-hover); }
+.nav-link:focus-visible { outline: 2px solid var(--sidebar-accent); outline-offset: -2px; }
+.nav-link.active { background: var(--sidebar-active-bg); color: var(--sidebar-text-active); font-weight: 600; }
+.nav-link.active::before {
+  content: ''; position: absolute; top: 8px; bottom: 8px; left: 0; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--sidebar-marker, var(--sidebar-accent));
+}
+.nav-icon {
+  display: inline-flex; align-items: center; justify-content: center; height: 22px;
+  flex: 0 0 calc(var(--sidebar-narrow-width) - 2 * var(--nav-inset));
+}
+.nav-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Trucks waiting at the scales: 0 is shown too (muted). */
+.nav-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; padding: 0 6px;
+  border-radius: 999px; background: var(--ui-primary); color: #fff; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.nav-count.tone-warning { background: #f59e0b; }
+.nav-count.is-zero { background: transparent; color: var(--sidebar-muted); box-shadow: inset 0 0 0 1px var(--sidebar-border); }
+
+/* Footer: company logo (TFS Solution IAS), as CMMS-APS; the truck icon only on the narrow rail. */
+.sidebar-footer {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 48px; padding: 8px 16px;
+  border-top: 1px solid var(--sidebar-border); background: var(--sidebar-footer-bg); color: var(--sidebar-muted); overflow: hidden;
+}
+.sidebar-footer-brand { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-width: 0; overflow: hidden; }
+.sidebar-footer-brand img { display: block; width: 100%; max-width: 188px; height: auto; }
+.sidebar-footer-icon { display: none; flex-shrink: 0; }
+/* Light letters on the dark menu themes. */
+.sidebar-footer-brand .brand-dark,
+.app-shell[data-theme='blue'] .sidebar-footer-brand .brand-light,
+.app-shell[data-theme='dark'] .sidebar-footer-brand .brand-light { display: none; }
+.app-shell[data-theme='blue'] .sidebar-footer-brand .brand-dark,
+.app-shell[data-theme='dark'] .sidebar-footer-brand .brand-dark { display: block; }
+
+/* Narrow rail (desktop only): icons only, a rule between sections, never folded; the count sits on the icon. */
+@media (min-width: 901px) {
+  .sidebar.narrow { width: var(--sidebar-narrow-width); }
+  .sidebar.narrow .nav-label,
+  .sidebar.narrow .nav-title,
+  .sidebar.narrow .sidebar-brand-copy,
+  .sidebar.narrow .nav-count,
+  .sidebar.narrow .sidebar-footer-brand { display: none; }
+  .sidebar.narrow .sidebar-footer { padding: 8px 0; }
+  .sidebar.narrow .sidebar-footer-icon { display: block; }
+  .sidebar.narrow .nav-title-rule { display: block; }
+  .sidebar.narrow .nav-section.folded .nav-item { display: list-item; }
+  .sidebar.narrow .nav-link { padding: 0; }
+  .sidebar.narrow .nav-count:not(.is-zero) {
+    display: inline-flex; position: absolute; top: 2px; right: 4px;
+    min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; box-shadow: 0 0 0 2px var(--sidebar-solid-bg);
+  }
+}
+
+/* Short screens: tighter rows so the whole menu fits. */
+@media (max-height: 800px) {
+  .nav-link { min-height: 34px; }
+  .nav-title { margin-top: 6px; }
+}
+
+/* ---------- Themes (app-shell[data-theme]) ---------- */
+
+/* Deep blue: blue panel, light text. */
+.app-shell[data-theme='blue'] .sidebar {
+  --sidebar-bg: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+  --sidebar-solid-bg: #1e40af;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-text: #dbeafe;
+  --sidebar-text-hover: #ffffff;
+  --sidebar-text-active: #ffffff;
+  --sidebar-text-strong: #ffffff;
+  --sidebar-title: #93c5fd;
+  --sidebar-muted: #a9c3f5;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.16);
+  --sidebar-accent: #60a5fa;
+  --sidebar-footer-bg: rgba(15, 23, 42, 0.18);
+}
+
+/* Dark: slate panel, blue accent. */
+.app-shell[data-theme='dark'] .sidebar {
+  --sidebar-bg: #0f172a;
+  --sidebar-solid-bg: #0f172a;
+  --sidebar-border: #1e293b;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-hover: #ffffff;
+  --sidebar-text-active: #ffffff;
+  --sidebar-text-strong: #f8fafc;
+  --sidebar-title: #64748b;
+  --sidebar-muted: #94a3b8;
+  --sidebar-hover-bg: #1e293b;
+  --sidebar-active-bg: rgba(59, 130, 246, 0.24);
+  --sidebar-accent: #3b82f6;
+  --sidebar-footer-bg: #0b1222;
+}
+
+/* TFS brand: blue of the logo for text and focus, its red for the marker of the active page. */
+.app-shell[data-theme='tfs'] .sidebar {
+  --sidebar-text-hover: #18567b;
+  --sidebar-text-active: #18567b;
+  --sidebar-text-strong: #18567b;
+  --sidebar-title: #6d8ba0;
+  --sidebar-muted: #5f7a8c;
+  --sidebar-hover-bg: #eef5f9;
+  --sidebar-active-bg: #e3eef5;
+  --sidebar-accent: #18567b;
+  --sidebar-marker: #d62027;
+  --sidebar-footer-bg: #f5f9fb;
+}
+
+.app-shell[data-theme='tfs'] {
+  --ui-primary: #18567b;
+  --ui-primary-hover: #124463;
+  --ui-primary-ring: rgba(24, 86, 123, 0.24);
+  --ui-primary-soft: #5b93b5;
+  --ui-primary-bg: #eaf2f7;
+  --ui-row-hover: #eef5f9;
+  --ui-action-bg: #eaf2f7;
+  --ui-action-border: #c3d9e6;
+  --ui-action-text: #18567b;
+  --ui-code-text: #124463;
+}
+.app-shell[data-theme='tfs'] .topbar { border-bottom: 2px solid #d62027; }
+
+/* Phones: the sidebar becomes a drawer. */
+@media (max-width: 900px) {
+  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform 0.2s ease; box-shadow: 8px 0 24px rgba(15, 23, 42, 0.18); }
+  .sidebar.mobile-open { transform: none; }
+  .sidebar-scrim { position: fixed; inset: 0; z-index: 39; background: rgba(15, 23, 42, 0.35); }
+}

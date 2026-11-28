@@ -1,0 +1,20 @@
+{
+  "name": "sws-api",
+  "version": "1.0.0",
+  "description": "SWS - Smart Weigh Bridge System API (Express + SQL Server)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "scale-sim": "node tools/scale-simulator.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mssql": "^11.0.1"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}
